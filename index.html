@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shikha Khandelwal — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0b;
+    --ink-muted: #4a4a44;
+    --ink-faint: #9a9a90;
+    --paper: #f5f2ec;
+    --paper-warm: #ede9e0;
+    --paper-dark: #e8e3d8;
+    --gold: #b8963e;
+    --gold-light: #d4af6a;
+    --gold-pale: #f0e6c8;
+    --accent: #1a3a2a;
+    --accent-light: #2d5c42;
+    --rule: rgba(13,13,11,0.12);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Instrument Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(245,242,236,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8rem 4rem 5rem;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink-muted);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.02em;
+  }
+  .hero-summary {
+    max-width: 480px;
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    border-left: 1.5px solid var(--gold);
+    padding-left: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: #f5f2ec;
+    padding: 0.75rem 2rem;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s;
+  }
+  .btn-primary:hover { background: var(--accent-light); }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--ink);
+    padding: 0.75rem 2rem;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 0.5px solid var(--ink);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); }
+  .hero-right {
+    background: var(--accent);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-right-inner { padding: 3rem; position: relative; z-index: 2; }
+  .hero-stats { display: flex; flex-direction: column; gap: 0; }
+  .stat-item {
+    padding: 2rem 2.5rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  }
+  .stat-item:last-child { border-bottom: none; }
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(245,242,236,0.6);
+  }
+  .hero-bg-text {
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 18rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.03);
+    right: -2rem;
+    bottom: -2rem;
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+  .section-number {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+  .section-rule { height: 0.5px; background: var(--rule); }
+
+  /* AI SECTION */
+  .ai-section {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 7rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .ai-section .section-title { color: var(--paper); }
+  .ai-section .section-number { color: var(--gold); }
+  .ai-flag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .lms-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+  .lms-left h3 {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--paper);
+    margin-bottom: 1.5rem;
+  }
+  .lms-left h3 em { font-style: italic; color: var(--gold-light); }
+  .lms-left p {
+    color: rgba(245,242,236,0.7);
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 1.2rem;
+  }
+  .lms-tech-stack { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .tech-pill {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border: 0.5px solid rgba(184,150,62,0.5);
+    color: var(--gold-light);
+    background: rgba(184,150,62,0.08);
+  }
+  .lms-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+  }
+  .lms-metric-cell { background: rgba(13,13,11,0.6); padding: 2rem; }
+  .lms-metric-cell .big {
+    font-family: var(--font-display);
+    font-size: 3.2rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .lms-metric-cell .label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245,242,236,0.5);
+    line-height: 1.4;
+  }
+  .lms-features {
+    margin-top: 1px;
+    background: rgba(13,13,11,0.6);
+    padding: 1.5rem 2rem;
+  }
+  .lms-features h4 {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .feature-list li {
+    font-size: 13px;
+    color: rgba(245,242,236,0.7);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+  .feature-list li::before { content: '→'; color: var(--gold); flex-shrink: 0; margin-top: 0.05rem; }
+  .ai-bg-decor {
+    position: absolute;
+    right: -5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: 22rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.02);
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .experience-section { background: var(--paper-warm); }
+  .timeline { position: relative; padding-left: 3rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.5rem; bottom: 0.5rem;
+    width: 0.5px;
+    background: var(--rule);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 4rem;
+    padding-bottom: 4rem;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .timeline-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .timeline-dot {
+    position: absolute;
+    left: -3.35rem;
+    top: 0.45rem;
+    width: 14px;
+    height: 14px;
+    border: 0.5px solid var(--gold);
+    background: var(--paper-warm);
+    transform: rotate(45deg);
+  }
+  .timeline-dot.current { background: var(--gold); }
+  .timeline-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .timeline-period {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+  }
+  .timeline-tag {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.7rem;
+    background: var(--gold-pale);
+    color: var(--gold);
+    border: 0.5px solid rgba(184,150,62,0.3);
+  }
+  .timeline-role {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 0.3rem;
+  }
+  .timeline-company { font-size: 13px; color: var(--ink-muted); letter-spacing: 0.06em; margin-bottom: 1.2rem; }
+  .timeline-highlights { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .timeline-highlights li {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    display: flex;
+    gap: 0.8rem;
+  }
+  .timeline-highlights li span.bullet { color: var(--gold); flex-shrink: 0; font-weight: 500; margin-top: 0.05rem; }
+  .proof-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .proof-chip {
+    font-size: 11px;
+    padding: 0.3rem 0.8rem;
+    border: 0.5px solid var(--rule);
+    color: var(--ink-muted);
+    background: var(--paper);
+    letter-spacing: 0.04em;
+  }
+
+  /* CAPABILITIES */
+  .capabilities-section { background: var(--paper); }
+  .caps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 0.5px solid var(--rule);
+  }
+  .cap-cell {
+    background: var(--paper);
+    padding: 2.5rem;
+    overflow: hidden;
+    transition: background 0.25s;
+  }
+  .cap-cell:hover { background: var(--paper-warm); }
+  .cap-num { font-family: var(--font-mono); font-size: 10px; color: var(--gold); letter-spacing: 0.12em; margin-bottom: 1.2rem; }
+  .cap-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; line-height: 1.2; margin-bottom: 0.8rem; }
+  .cap-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.7; }
+  .cap-tools { margin-top: 1.2rem; font-size: 11px; color: var(--ink-faint); letter-spacing: 0.06em; }
+
+  /* PROJECTS */
+  .projects-section { background: var(--paper-dark); }
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .project-card {
+    background: var(--paper);
+    border: 0.5px solid var(--rule);
+    padding: 2.5rem;
+    overflow: hidden;
+    transition: border-color 0.25s;
+  }
+  .project-card:hover { border-color: var(--gold); }
+  .project-card.featured {
+    grid-column: span 2;
+    background: var(--accent);
+    color: var(--paper);
+    border-color: transparent;
+  }
+  .project-card-tag { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .project-card.featured .project-card-tag { color: var(--gold-light); }
+  .project-card-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; line-height: 1.2; margin-bottom: 0.6rem; }
+  .project-card.featured .project-card-title { font-size: 2rem; color: var(--paper); }
+  .project-card-desc { font-size: 13.5px; color: var(--ink-muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .project-card.featured .project-card-desc { color: rgba(245,242,236,0.7); }
+  .project-kpis { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .project-kpi .num { font-family: var(--font-display); font-size: 1.8rem; font-weight: 300; color: var(--gold); line-height: 1; }
+  .project-card.featured .project-kpi .num { color: var(--gold-light); }
+  .project-kpi .kpi-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); margin-top: 0.2rem; }
+  .project-card.featured .project-kpi .kpi-label { color: rgba(245,242,236,0.45); }
+
+  /* EDUCATION */
+  .edu-section { background: var(--paper-warm); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .edu-block h3 {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .edu-item { margin-bottom: 1.8rem; }
+  .edu-item .degree { font-family: var(--font-display); font-size: 1.1rem; font-weight: 400; line-height: 1.3; margin-bottom: 0.25rem; }
+  .edu-item .institution { font-size: 13px; color: var(--ink-muted); margin-bottom: 0.15rem; }
+  .edu-item .year { font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); }
+  .cert-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.2rem; }
+  .cert-icon {
+    width: 36px; height: 36px;
+    background: var(--gold-pale);
+    border: 0.5px solid rgba(184,150,62,0.3);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px; color: var(--gold);
+  }
+  .cert-info .cert-name { font-size: 13.5px; font-weight: 500; line-height: 1.3; margin-bottom: 0.15rem; }
+  .cert-info .cert-status { font-size: 11px; color: var(--ink-faint); letter-spacing: 0.04em; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 6rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .contact-left h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--paper);
+    margin-bottom: 1.5rem;
+  }
+  .contact-left h2 em { font-style: italic; color: var(--gold-light); }
+  .contact-left p { color: rgba(245,242,236,0.6); font-size: 14px; line-height: 1.8; max-width: 400px; }
+  .contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item {
+    display: flex; flex-direction: column; gap: 0.2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-item .contact-type { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .contact-item .contact-value { font-size: 15px; color: var(--paper); text-decoration: none; transition: color 0.2s; }
+  .contact-item .contact-value:hover { color: var(--gold-light); }
+
+  footer {
+    background: var(--ink);
+    padding: 1.5rem 4rem;
+    border-top: 0.5px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p { font-size: 11px; letter-spacing: 0.1em; color: rgba(245,242,236,0.3); }
+
+  /* ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-eyebrow { animation: fadeUp 0.8s ease 0.2s both; }
+  .hero-name { animation: fadeUp 0.8s ease 0.35s both; }
+  .hero-title { animation: fadeUp 0.8s ease 0.5s both; }
+  .hero-summary { animation: fadeUp 0.8s ease 0.6s both; }
+  .hero-ctas { animation: fadeUp 0.8s ease 0.75s both; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .hero-right { animation: fadeIn 1.2s ease 0.3s both; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 1.5rem 3rem; }
+    .hero-right { min-height: 280px; }
+    .lms-showcase { grid-template-columns: 1fr; gap: 3rem; }
+    .caps-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+    .ai-section { padding: 5rem 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .caps-grid { grid-template-columns: 1fr; }
+    .lms-metrics { grid-template-columns: 1fr 1fr; }
+    .section-header { grid-template-columns: auto 1fr; }
+    .section-rule { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Shikha Khandelwal</a>
+  <ul class="nav-links">
+    <li><a href="#ai-initiative">AI Initiative</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Portfolio &middot; 2026</p>
+    <h1 class="hero-name">Shikha<br><em>Khandelwal</em></h1>
+    <p class="hero-title">SaaS Implementation Manager &amp; Senior Business Analyst</p>
+    <p class="hero-summary">
+      Four years leading enterprise SaaS implementations across six countries &mdash; from discovery through go-live and hypercare. I sit at the intersection of strategy, technology, and people: translating complex global requirements into working systems, and ambiguous briefs into measurable outcomes.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Get in touch &rarr;</a>
+      <a href="#experience" class="btn-outline">View experience</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-inner">
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number">4+</div>
+          <div class="stat-label">Years Enterprise SaaS</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">6</div>
+          <div class="stat-label">Countries &middot; Deutsche Telekom</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">140+</div>
+          <div class="stat-label">Users on AI-built LMS</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">30+</div>
+          <div class="stat-label">Developers Coordinated</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bg-text">SK</div>
+  </div>
+</div>
+
+<!-- AI INITIATIVE -->
+<section class="ai-section" id="ai-initiative">
+  <div class="section-header" style="margin-bottom:1rem;">
+    <span class="section-number">01</span>
+    <h2 class="section-title" style="color:var(--paper);">AI <em style="color:var(--gold-light);">Initiative</em></h2>
+  </div>
+  <div class="ai-flag">Flagship AI Project</div>
+  <div class="lms-showcase">
+    <div class="lms-left reveal">
+      <h3>Built an enterprise <em>LMS platform</em> &mdash; zero technical background.</h3>
+      <p>When Celebal Technologies needed an internal knowledge-sharing platform, I didn't wait for a dev team. Using Claude Code and Antigravity &mdash; alongside one non-technical colleague &mdash; I designed, built, and deployed a fully AI-powered Learning Management System hosted on Azure.</p>
+      <p>From wireframe to production: infrastructure was provisioned by the admin team; every design decision, every configuration, every line of code was driven by two people without a technical background. The platform went live, onboarded 140+ users, and became the company's primary project knowledge repository.</p>
+      <p>This is what modern project management looks like &mdash; identifying a gap, choosing the right tools, and shipping something real. No developer dependencies. No roadblocks.</p>
+      <div class="lms-tech-stack">
+        <span class="tech-pill">Azure</span>
+        <span class="tech-pill">Claude Code</span>
+        <span class="tech-pill">Antigravity</span>
+        <span class="tech-pill">AI Transcripts</span>
+        <span class="tech-pill">Auto-quiz engine</span>
+        <span class="tech-pill">Certificate system</span>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="lms-metrics">
+        <div class="lms-metric-cell">
+          <div class="big">140+</div>
+          <div class="label">PMs &amp; Trainees<br>onboarded</div>
+        </div>
+        <div class="lms-metric-cell">
+          <div class="big">12</div>
+          <div class="label">Beta testers<br>before launch</div>
+        </div>
+        <div class="lms-metric-cell">
+          <div class="big">2</div>
+          <div class="label">Non-technical<br>builders</div>
+        </div>
+        <div class="lms-metric-cell">
+          <div class="big">0</div>
+          <div class="label">Developer<br>dependencies</div>
+        </div>
+      </div>
+      <div class="lms-features">
+        <h4>Platform Features</h4>
+        <ul class="feature-list">
+          <li>Video upload with AI-generated transcripts (automatic)</li>
+          <li>Auto-generated quizzes from video content</li>
+          <li>Certificate issuance on course completion</li>
+          <li>Project-based learning &amp; structured course creation</li>
+          <li>Training session repository for PM onboarding</li>
+          <li>Production-grade hosting on Azure</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="ai-bg-decor">AI</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience-section" id="experience">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Professional <em>Experience</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot current"></div>
+      <div class="timeline-meta">
+        <span class="timeline-period">Jul 2025 &ndash; Apr 2026</span>
+        <span class="timeline-tag">Most Recent</span>
+      </div>
+      <h3 class="timeline-role">Associate Consultant, Project Excellence</h3>
+      <p class="timeline-company">Celebal Technologies &middot; Jaipur</p>
+      <ul class="timeline-highlights">
+        <li><span class="bullet">&rarr;</span> BA and Delivery PM for a legacy HDFS &rarr; Databricks migration (Medallion Architecture); coordinated 30+ developers, client stakeholders, and Databricks partner teams across 3 parallel MVP workstreams for a major banking client.</li>
+        <li><span class="bullet">&rarr;</span> Delivered Power BI sales analytics dashboard for Mankind Pharma &mdash; reduced manual reporting effort by 60&ndash;70%, moved regional reporting from multi-day turnaround to near real-time visibility.</li>
+        <li><span class="bullet">&rarr;</span> Built delivery trackers, RAID logs, and executive dashboards; reduced stakeholder escalations by ~40%.</li>
+        <li><span class="bullet">&rarr;</span> Designed and shipped a production LMS using Claude Code and Antigravity, no developers &mdash; onboarded 140+ users post-launch. <em style="color:var(--gold);">(See AI Initiative)</em></li>
+      </ul>
+      <div class="proof-chips">
+        <span class="proof-chip">Databricks</span>
+        <span class="proof-chip">Power BI</span>
+        <span class="proof-chip">Azure</span>
+        <span class="proof-chip">Jira</span>
+        <span class="proof-chip">RAID Logs</span>
+        <span class="proof-chip">Claude Code</span>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-period">Nov 2022 &ndash; Jul 2025</span>
+      </div>
+      <h3 class="timeline-role">Senior Product Specialist</h3>
+      <p class="timeline-company">Loyalty Juggernaut Inc. &middot; Hyderabad</p>
+      <ul class="timeline-highlights">
+        <li><span class="bullet">&rarr;</span> Led Deutsche Telekom's Magenta Moments rollout across 6 European markets &mdash; 180+ user stories, 120+ API integrations, multi-market UAT, full MVP go-live in 22 months.</li>
+        <li><span class="bullet">&rarr;</span> Delivered Arca Continental B2B loyalty platform: 200+ suppliers onboarded in 5 months, 4 Azure Data Lakehouse batch integrations, dual IST and North American time-zone delivery.</li>
+        <li><span class="bullet">&rarr;</span> Managed sprint execution, daily standups, defect resolution, and change requests; reduced P0/P1 escalation resolution time by 30%.</li>
+        <li><span class="bullet">&rarr;</span> Owned Power BI reporting with Row-Level Security; trained 60+ regional stakeholders.</li>
+      </ul>
+      <div class="proof-chips">
+        <span class="proof-chip">Deutsche Telekom</span>
+        <span class="proof-chip">Arca Continental</span>
+        <span class="proof-chip">120+ APIs</span>
+        <span class="proof-chip">6 Markets</span>
+        <span class="proof-chip">Agile/Scrum</span>
+        <span class="proof-chip">Azure Data Lake</span>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-period">May 2022 &ndash; Oct 2022</span>
+      </div>
+      <h3 class="timeline-role">Product Specialist, Customer Success</h3>
+      <p class="timeline-company">Loyalty Juggernaut Inc. &middot; Hyderabad</p>
+      <ul class="timeline-highlights">
+        <li><span class="bullet">&rarr;</span> Managed onboarding and post-go-live support for 10+ enterprise and mid-market accounts across Retail, FMCG, and Financial Services &mdash; maintained CSAT above 90%.</li>
+        <li><span class="bullet">&rarr;</span> Conducted requirements workshops; translated business needs into user stories; supported API integrations across payment gateways, ERP, and CRM systems.</li>
+      </ul>
+      <div class="proof-chips">
+        <span class="proof-chip">CSAT 90%+</span>
+        <span class="proof-chip">10+ Accounts</span>
+        <span class="proof-chip">Requirements Workshops</span>
+        <span class="proof-chip">Postman</span>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-period">2020 &ndash; 2022</span>
+        <span class="timeline-tag">Early Career</span>
+      </div>
+      <h3 class="timeline-role">Marketing &amp; Account Internships</h3>
+      <p class="timeline-company">JR Digital Marketing &middot; KuberBox &middot; Freewill</p>
+      <ul class="timeline-highlights">
+        <li><span class="bullet">&rarr;</span> Influencer marketing campaigns across 300+ micro and macro-influencers at Freewill; performance tracked via Google Analytics and CRM tools.</li>
+        <li><span class="bullet">&rarr;</span> Social media management, client-facing communication, and multi-channel content strategy at JR Digital Marketing.</li>
+        <li><span class="bullet">&rarr;</span> Campaign design and creator collaboration at KuberBox.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="capabilities-section" id="capabilities">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Core <em>Capabilities</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="caps-grid">
+    <div class="cap-cell reveal">
+      <div class="cap-num">01</div>
+      <h3 class="cap-title">SaaS Implementation &amp; Delivery</h3>
+      <p class="cap-desc">Full lifecycle ownership from discovery and solution design through UAT, go-live, and hypercare. Proven across enterprise accounts in Telecom, FMCG, Retail, and BFSI.</p>
+      <div class="cap-tools">Jira &middot; Confluence &middot; Postman &middot; Azure &middot; Agile/Scrum</div>
+    </div>
+    <div class="cap-cell reveal reveal-delay-1">
+      <div class="cap-num">02</div>
+      <h3 class="cap-title">Global &amp; Multi-Market Delivery</h3>
+      <p class="cap-desc">Managed multi-country rollouts across 6 European markets and North American stakeholders simultaneously, navigating time zones, regional nuances, and diverse delivery teams.</p>
+      <div class="cap-tools">Deutsche Telekom &middot; Arca Continental &middot; Multi-timezone delivery</div>
+    </div>
+    <div class="cap-cell reveal reveal-delay-2">
+      <div class="cap-num">03</div>
+      <h3 class="cap-title">Business Analysis &amp; Requirements</h3>
+      <p class="cap-desc">BRD/FRD authoring, user story mapping, acceptance criteria, gap analysis, and process design &mdash; translating complex stakeholder needs into buildable, testable specifications.</p>
+      <div class="cap-tools">User Stories &middot; BRD &middot; FRD &middot; Miro &middot; Figma &middot; Workshops</div>
+    </div>
+    <div class="cap-cell reveal">
+      <div class="cap-num">04</div>
+      <h3 class="cap-title">Stakeholder &amp; Vendor Management</h3>
+      <p class="cap-desc">Cross-functional alignment across regional leads, global brand managers, and executives. Managed third-party integrations, partner teams, and multi-stakeholder approval chains under pressure.</p>
+      <div class="cap-tools">Executive Reporting &middot; RAID Logs &middot; QBR &middot; Change Management</div>
+    </div>
+    <div class="cap-cell reveal reveal-delay-1">
+      <div class="cap-num">05</div>
+      <h3 class="cap-title">Data &amp; Reporting</h3>
+      <p class="cap-desc">Power BI delivery with Row-Level Security; Azure Data Lake batch integration design; Databricks delivery coordination. Reporting that drives decisions, not just surfaces numbers.</p>
+      <div class="cap-tools">Power BI &middot; RLS &middot; Azure Data Lake &middot; Databricks &middot; Excel</div>
+    </div>
+    <div class="cap-cell reveal reveal-delay-2">
+      <div class="cap-num">06</div>
+      <h3 class="cap-title">AI-Assisted Delivery</h3>
+      <p class="cap-desc">Built and shipped a production LMS platform using Claude Code and Antigravity with no developer support. Practical AI fluency applied to real project outcomes &mdash; not theoretical, not experimental.</p>
+      <div class="cap-tools">Claude Code &middot; Antigravity &middot; Azure &middot; Prompt Engineering</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Selected <em>Projects</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card featured reveal">
+      <div class="project-card-tag">Multi-Market SaaS Rollout</div>
+      <h3 class="project-card-title">Deutsche Telekom &mdash; Magenta Moments</h3>
+      <p class="project-card-desc">Led end-to-end loyalty platform implementation across 6 European markets. Owned 180+ user stories, coordinated 120+ API integrations, and drove full MVP go-live from discovery to hypercare within 22 months.</p>
+      <div class="project-kpis">
+        <div class="project-kpi"><div class="num">6</div><div class="kpi-label">EU Markets</div></div>
+        <div class="project-kpi"><div class="num">180+</div><div class="kpi-label">User Stories</div></div>
+        <div class="project-kpi"><div class="num">120+</div><div class="kpi-label">API Integrations</div></div>
+        <div class="project-kpi"><div class="num">22mo</div><div class="kpi-label">Discovery to Live</div></div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-card-tag">B2B Loyalty &middot; North America</div>
+      <h3 class="project-card-title">Arca Continental</h3>
+      <p class="project-card-desc">Onboarded 200+ B2B suppliers in 5 months. Designed 4 Azure Data Lakehouse batch integrations across Products, Members, Lookups, and Transactions. Delivered across IST and North American time zones simultaneously.</p>
+      <div class="project-kpis">
+        <div class="project-kpi"><div class="num">200+</div><div class="kpi-label">Suppliers</div></div>
+        <div class="project-kpi"><div class="num">5mo</div><div class="kpi-label">To Go-Live</div></div>
+        <div class="project-kpi"><div class="num">4</div><div class="kpi-label">Azure Integrations</div></div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-card-tag">Data Analytics &middot; Pharma</div>
+      <h3 class="project-card-title">Mankind Pharma &mdash; Power BI</h3>
+      <p class="project-card-desc">Delivered a full Power BI sales analytics platform with RLS access control. Reduced manual reporting effort by 60&ndash;70% and moved regional sales visibility from multi-day turnaround to near real-time.</p>
+      <div class="project-kpis">
+        <div class="project-kpi"><div class="num">60&ndash;70%</div><div class="kpi-label">Less Manual Effort</div></div>
+        <div class="project-kpi"><div class="num">60+</div><div class="kpi-label">Users Trained</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="edu-section" id="education">
+  <div class="section-header">
+    <span class="section-number">05</span>
+    <h2 class="section-title">Education &amp; <em>Credentials</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-block reveal">
+      <h3>Education</h3>
+      <div class="edu-item">
+        <p class="degree">PGDM, Service Management &amp; Marketing</p>
+        <p class="institution">Jaipuria Institute of Management, Jaipur</p>
+        <p class="year">2020 &ndash; 2022</p>
+      </div>
+      <div class="edu-item">
+        <p class="degree">B.Com (Hons), Accounting &amp; Finance</p>
+        <p class="institution">Mody University of Science and Technology, Rajasthan</p>
+        <p class="year">2017 &ndash; 2020</p>
+      </div>
+    </div>
+    <div class="edu-block reveal reveal-delay-1">
+      <h3>Certifications</h3>
+      <div class="cert-item">
+        <div class="cert-icon">&#10022;</div>
+        <div class="cert-info">
+          <p class="cert-name">Project Management Professional (PMP)</p>
+          <p class="cert-status">Application submitted &middot; Training completed &middot; Exam scheduled</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">&#10022;</div>
+        <div class="cert-info">
+          <p class="cert-name">Agile / Scrum Delivery</p>
+          <p class="cert-status">Applied across enterprise SaaS delivery &mdash; 4 years</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">&#10022;</div>
+        <div class="cert-info">
+          <p class="cert-name">AI-Assisted Software Development</p>
+          <p class="cert-status">Production deployment &mdash; Claude Code, Antigravity, Azure (2025)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-left reveal">
+    <h2>Let's work<br><em>together.</em></h2>
+    <p>Based in Jaipur, available for remote roles globally. Immediate joiner. Open to SaaS implementation, project management, business analysis, and localization program management positions.</p>
+  </div>
+  <div class="contact-details reveal reveal-delay-2">
+    <div class="contact-item">
+      <span class="contact-type">Email</span>
+      <a href="mailto:shikhaha123@gmail.com" class="contact-value">shikhaha123@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-type">Phone</span>
+      <a href="tel:+919079896445" class="contact-value">+91 9079 896 445</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-type">LinkedIn</span>
+      <a href="https://linkedin.com/in/shikhaakhandelwal" target="_blank" class="contact-value">linkedin.com/in/shikhaakhandelwal</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-type">Location</span>
+      <span class="contact-value">Jaipur, India &middot; Remote-ready globally</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Shikha Khandelwal &middot; Portfolio 2026</p>
+  <p>SaaS Implementation &middot; Business Analysis &middot; AI-Assisted Delivery</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
